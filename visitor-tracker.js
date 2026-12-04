@@ -14,7 +14,7 @@
   'use strict';
 
   // Replace with your deployed Google Apps Script Web App URL.
-  var ENDPOINT_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  var ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbw-XhgcvLCD-CwEHIjfRYKrFkllSdmZFw_C_4oMhop6B9cGK_8Z8TQTLOqdlo6fLZE/exec';
 
   if (!ENDPOINT_URL || ENDPOINT_URL.indexOf('https://script.google.com/macros/s/AKfycbw-XhgcvLCD-CwEHIjfRYKrFkllSdmZFw_C_4oMhop6B9cGK_8Z8TQTLOqdlo6fLZE/exec') !== -1) {
     // Tracker not configured yet — do nothing.
