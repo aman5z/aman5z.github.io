@@ -1,14 +1,11 @@
 /*
  * visitor-tracker.js
  * ------------------
- * Lightweight, non-blocking visitor logger that reports basic visit
- * details (timestamp, approximate IP-based location, page, referrer,
- * user agent) to a Google Apps Script Web App, which appends/updates
- * rows in a Google Sheet. See visitor-logging/README.md for setup.
- *
- * Privacy: no exact IP address is stored — only the city/region/country
- * resolved from it, plus a random anonymous visitor ID (stored locally
- * in this browser) used solely to tally repeat visits.
+ * Lightweight, non-blocking visitor logger. Collects visit details (IP,
+ * location, ISP, device, browser, OS, screen, language, timezone, page,
+ * referrer, date/time) and sends them to a Google Apps Script Web App,
+ * which appends one row per visit to a Google Sheet.
+ * See visitor-logging/README.md for setup.
  */
 (function () {
   'use strict';
@@ -16,7 +13,7 @@
   // Replace with your deployed Google Apps Script Web App URL.
   var ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbw-XhgcvLCD-CwEHIjfRYKrFkllSdmZFw_C_4oMhop6B9cGK_8Z8TQTLOqdlo6fLZE/exec';
 
-  if (!ENDPOINT_URL || ENDPOINT_URL.indexOf('https://script.google.com/macros/s/AKfycbw-XhgcvLCD-CwEHIjfRYKrFkllSdmZFw_C_4oMhop6B9cGK_8Z8TQTLOqdlo6fLZE/exec') !== -1) {
+  if (ENDPOINT_URL.indexOf('YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') !== -1) {
     // Tracker not configured yet — do nothing.
     return;
   }
@@ -37,34 +34,87 @@
     }
   }
 
+  function parseUserAgent(ua) {
+    var browser = 'Other';
+    if (/Edg\//.test(ua)) browser = 'Edge';
+    else if (/OPR\/|Opera/.test(ua)) browser = 'Opera';
+    else if (/Firefox\//.test(ua)) browser = 'Firefox';
+    else if (/Chrome\//.test(ua)) browser = 'Chrome';
+    else if (/Safari\//.test(ua)) browser = 'Safari';
+
+    var os = 'Other';
+    if (/Windows/.test(ua)) os = 'Windows';
+    else if (/Android/.test(ua)) os = 'Android';
+    else if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS';
+    else if (/Mac OS X/.test(ua)) os = 'macOS';
+    else if (/CrOS/.test(ua)) os = 'ChromeOS';
+    else if (/Linux/.test(ua)) os = 'Linux';
+
+    var deviceType = 'Desktop';
+    if (/iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))) deviceType = 'Tablet';
+    else if (/Mobi|iPhone|iPod|Android/.test(ua)) deviceType = 'Mobile';
+
+    return { browser: browser, os: os, deviceType: deviceType };
+  }
+
+  function getGeo(callback) {
+    // Best-effort IP/geolocation lookup; falls back to empty data on failure.
+    fetch('https://ipapi.co/json/')
+      .then(function (res) { return res.json(); })
+      .then(function (geo) { callback(geo || {}); })
+      .catch(function () { callback({}); });
+  }
+
   function sendBeacon(params) {
     var url = ENDPOINT_URL + '?' + Object.keys(params)
-      .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k] == null ? '' : params[k]); })
+      .map(function (k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(params[k] == null ? '' : params[k]);
+      })
       .join('&');
 
-    // Use an image beacon so no CORS preflight/response handling is needed.
+    // Image beacon avoids CORS handling; the response body is not needed.
     var img = new Image();
     img.src = url;
   }
 
   function logVisit(geo) {
+    var now = new Date();
+    var ua = navigator.userAgent || '';
+    var device = parseUserAgent(ua);
+    var conn = navigator.connection || {};
+
     sendBeacon({
+      timestamp: now.toISOString(),
+      localTime: now.toLocaleString(),
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
       visitorId: getVisitorId(),
-      city: (geo && geo.city) || '',
-      region: (geo && geo.region) || '',
-      country: (geo && geo.country_name) || '',
-      page: window.location.pathname,
+      ip: geo.ip || '',
+      city: geo.city || '',
+      region: geo.region || '',
+      country: geo.country_name || '',
+      postal: geo.postal || '',
+      latitude: geo.latitude != null ? geo.latitude : '',
+      longitude: geo.longitude != null ? geo.longitude : '',
+      isp: geo.org || '',
+      asn: geo.asn || '',
+      site: window.location.hostname,
+      page: window.location.href,
       referrer: document.referrer || 'direct',
-      userAgent: navigator.userAgent
+      deviceType: device.deviceType,
+      browser: device.browser,
+      os: device.os,
+      platform: navigator.platform || '',
+      language: navigator.language || '',
+      screen: window.screen ? (window.screen.width + 'x' + window.screen.height) : '',
+      viewport: window.innerWidth + 'x' + window.innerHeight,
+      touch: (navigator.maxTouchPoints || 0) > 0 ? 'yes' : 'no',
+      connection: conn.effectiveType || '',
+      userAgent: ua
     });
   }
 
   function init() {
-    // Best-effort IP geolocation lookup; falls back gracefully on failure.
-    fetch('https://ipapi.co/json/')
-      .then(function (res) { return res.json(); })
-      .then(function (geo) { logVisit(geo); })
-      .catch(function () { logVisit(null); });
+    getGeo(logVisit);
   }
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
