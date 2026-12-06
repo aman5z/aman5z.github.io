@@ -58,9 +58,43 @@
   }
 
   function getGeo(callback) {
-    // Best-effort IP/geolocation lookup; falls back to empty data on failure.
-    fetch('https://ipapi.co/json/')
-      .then(function (res) { return res.json(); })
+    // Best-effort IP/geolocation lookup with fallbacks; empty data if all fail.
+    function getJson(url) {
+      return fetch(url).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
+    }
+
+    function fromIpapi() {
+      return getJson('https://ipapi.co/json/').then(function (g) {
+        if (!g || g.error || !g.ip) throw new Error('ipapi failed');
+        return g;
+      });
+    }
+
+    function fromIpwho() {
+      return getJson('https://ipwho.is/').then(function (g) {
+        if (!g || g.success === false || !g.ip) throw new Error('ipwho failed');
+        var c = g.connection || {};
+        return {
+          ip: g.ip, city: g.city, region: g.region, country_name: g.country,
+          postal: g.postal, latitude: g.latitude, longitude: g.longitude,
+          org: c.isp || c.org, asn: c.asn ? 'AS' + c.asn : ''
+        };
+      });
+    }
+
+    function fromIpify() {
+      return getJson('https://api.ipify.org?format=json').then(function (g) {
+        if (!g || !g.ip) throw new Error('ipify failed');
+        return { ip: g.ip };
+      });
+    }
+
+    fromIpapi()
+      .catch(fromIpwho)
+      .catch(fromIpify)
       .then(function (geo) { callback(geo || {}); })
       .catch(function () { callback({}); });
   }
