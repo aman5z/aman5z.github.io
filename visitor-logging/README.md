@@ -1,14 +1,11 @@
 # Portfolio Visitor Logging (Google Sheet)
 
-This folder contains a Google Apps Script that appends one row per page
-visit to a Google Sheet. It pairs with `visitor-tracker.js` in the repo
-root, which is included on every page of the site.
+This folder contains a Google Apps Script that keeps one row per visitor in
+a Google Sheet (repeat visits update the row). It pairs with
+`visitor-tracker.js` in the repo root, which is included on every page.
 
-Each row contains: server and client date/time, timezone, visitor ID,
-IP address, city/region/country/postal, latitude/longitude, ISP/org, ASN,
-site hostname, page URL, referrer, device type, browser, OS, platform,
-language, screen and viewport size, touch support, connection type, and
-the user agent.
+Columns: Timestamp (first visit), Last Visit, Visitor ID, City, Region,
+Country, Visit Count, Page, Referrer, User Agent, IP.
 
 > **Privacy note:** This stores visitors' IP addresses and approximate
 > location. If you publish this site in a region with privacy laws (e.g.
@@ -28,15 +25,15 @@ the user agent.
    [`Code.gs`](./Code.gs) from this folder.
 4. Save the project (give it any name, e.g. "Portfolio Visitor Logger").
 
-The script will automatically create a sheet tab named
-`Portfolio Visitors` with one row per visit (columns listed above) the
-first time it runs.
+The script writes to a tab named `Portfolio Visitors`, or the first tab if
+that name doesn't exist. If the sheet is empty it adds these headers; an
+existing sheet just gets an `IP` header in column K.
 
-| Server Time | Client Time | Timezone | Visitor ID | IP | City | Region | Country | Postal | Latitude | Longitude | ISP / Org | ASN | Site | Page | Referrer | Device Type | Browser | OS | Platform | Language | Screen | Viewport | Touch | Connection | User Agent |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Timestamp | Last Visit | Visitor ID | City | Region | Country | Visit Count | Page | Referrer | User Agent | IP |
+|---|---|---|---|---|---|---|---|---|---|---|
 
-If you already have an older `Portfolio Visitors` tab with the previous
-headers, rename or delete it so the new headers are created.
+After editing the script, redeploy via **Deploy → Manage deployments →
+Edit → New version**.
 
 ## 2. Deploy as a Web App
 
