@@ -5,8 +5,8 @@
  * visitor-tracker.js and keeps ONE row per visitor in a Google Sheet.
  * Repeat visits update "Last Visit", "Visit Count", IP, location and page.
  *
- * Columns: Timestamp | Last Visit | Visitor ID | City | Region | Country |
- *          Visit Count | Page | Referrer | User Agent | IP
+ * Columns: Timestamp | Last Visit | IP | City | Region | Country |
+ *          Visit Count | Visitor ID | Page | Referrer | User Agent
  *
  * Setup: see README.md in this folder for full step-by-step instructions.
  */
@@ -14,10 +14,10 @@
 // Tab to write to. If it doesn't exist, the first tab of the spreadsheet is used.
 var SHEET_NAME = 'Portfolio Visitors';
 var HEADERS = [
-  'Timestamp', 'Last Visit', 'Visitor ID', 'City', 'Region', 'Country',
-  'Visit Count', 'Page', 'Referrer', 'User Agent', 'IP'
+  'Timestamp', 'Last Visit', 'IP', 'City', 'Region', 'Country',
+  'Visit Count', 'Visitor ID', 'Page', 'Referrer', 'User Agent'
 ];
-var COL = { FIRST: 1, LAST: 2, ID: 3, COUNT: 7, IP: 11 };
+var COL = { FIRST: 1, LAST: 2, IP: 3, COUNT: 7, ID: 8, PAGE: 9, UA: 11 };
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -37,12 +37,12 @@ function doGet(e) {
       if (p.city || p.region || p.country) {
         sheet.getRange(row, 4, 1, 3).setValues([[safeCell_(p.city), safeCell_(p.region), safeCell_(p.country)]]);
       }
-      sheet.getRange(row, 8).setValue(safeCell_(p.page));
-      sheet.getRange(row, 10).setValue(safeCell_(p.userAgent));
+      sheet.getRange(row, COL.PAGE).setValue(safeCell_(p.page));
+      sheet.getRange(row, COL.UA).setValue(safeCell_(p.userAgent));
       if (p.ip) sheet.getRange(row, COL.IP).setValue(safeCell_(p.ip));
     } else {
       sheet.appendRow([
-        now, now, id, p.city, p.region, p.country, 1, p.page, p.referrer, p.userAgent, p.ip
+        now, now, p.ip, p.city, p.region, p.country, 1, id, p.page, p.referrer, p.userAgent
       ].map(safeCell_));
     }
   } finally {
@@ -75,8 +75,6 @@ function getSheet_() {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
-  } else if (!sheet.getRange(1, COL.IP).getValue()) {
-    sheet.getRange(1, COL.IP).setValue('IP');
   }
   return sheet;
 }

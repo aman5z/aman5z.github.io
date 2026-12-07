@@ -4,8 +4,8 @@ This folder contains a Google Apps Script that keeps one row per visitor in
 a Google Sheet (repeat visits update the row). It pairs with
 `visitor-tracker.js` in the repo root, which is included on every page.
 
-Columns: Timestamp (first visit), Last Visit, Visitor ID, City, Region,
-Country, Visit Count, Page, Referrer, User Agent, IP.
+Columns: Timestamp (first visit), Last Visit, IP, City, Region, Country,
+Visit Count, Visitor ID, Page, Referrer, User Agent.
 
 > **Privacy note:** This stores visitors' IP addresses and approximate
 > location. If you publish this site in a region with privacy laws (e.g.
@@ -26,10 +26,10 @@ Country, Visit Count, Page, Referrer, User Agent, IP.
 4. Save the project (give it any name, e.g. "Portfolio Visitor Logger").
 
 The script writes to a tab named `Portfolio Visitors`, or the first tab if
-that name doesn't exist. If the sheet is empty it adds these headers; an
-existing sheet just gets an `IP` header in column K.
+that name doesn't exist. If the sheet is empty it adds these headers. An
+existing sheet must already have its columns in this order.
 
-| Timestamp | Last Visit | Visitor ID | City | Region | Country | Visit Count | Page | Referrer | User Agent | IP |
+| Timestamp | Last Visit | IP | City | Region | Country | Visit Count | Visitor ID | Page | Referrer | User Agent |
 |---|---|---|---|---|---|---|---|---|---|---|
 
 After editing the script, redeploy via **Deploy → Manage deployments →
