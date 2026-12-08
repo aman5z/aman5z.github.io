@@ -279,7 +279,7 @@ body {
 ══════════════════════════════════════════ */
 .hero {
   background: var(--hero-bg);
-  padding: 90px 40px 70px;
+  padding: 60px 40px 40px;
   border-bottom: 1px solid var(--hero-border);
   transition: background 0.3s;
 }
@@ -411,7 +411,7 @@ body {
 ══════════════════════════════════════════ */
 .stats-section {
   max-width: 1100px;
-  margin: 40px auto;
+  margin: 24px auto 20px;
   padding: 0 40px;
 }
 .stats-grid {
@@ -468,8 +468,8 @@ body {
 ══════════════════════════════════════════ */
 .bio-section {
   max-width: 1100px;
-  margin: 0 auto 30px;
-  padding: 40px;
+  margin: 0 auto 18px;
+  padding: 28px;
   background: var(--surface);
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -1051,7 +1051,7 @@ body {
 ══════════════════════════════════════════ */
 .contact-section {
   max-width: 1100px;
-  margin: 0 auto 30px;
+  margin: 0 auto 18px;
   padding: 0 40px;
 }
 .contact-inner {
@@ -1200,6 +1200,16 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
 [data-theme="light"] .lang-level { font-family: 'Poppins', sans-serif; }
 
 /* ══════════════════════════════════════════
+   HERO SUMMARY + COMPACT WHY-STRIP
+══════════════════════════════════════════ */
+.hero-summary { max-width: 720px; font-size: 14px; line-height: 1.7; margin-top: 12px; }
+[data-theme="dark"] .hero-summary { color: var(--text2); }
+[data-theme="light"] .hero-summary { color: rgba(255,255,255,0.88); margin-left: auto; margin-right: auto; }
+.why-compact { gap: 12px; margin-top: 10px; }
+.why-compact .why-card { padding: 14px 16px; }
+.why-compact .why-card h4 { margin-bottom: 4px; }
+
+/* ══════════════════════════════════════════
    PROJECTS TOGGLE
 ══════════════════════════════════════════ */
 .projects-toggle {
@@ -1336,7 +1346,7 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
       <h1>Aman Faizal</h1>
       <div class="hero-subtitle"><span lang="ar">أمان فيصل</span> | <span lang="hi">अमन फैज़ल</span></div>
       <p class="hero-tagline">
-        Certified Ethical Hacker · IT Infrastructure Administrator · IoT Automation Specialist · Technology Enthusiast
+        Certified Ethical Hacker · IT Administrator · IoT Automation Specialist · Technology Enthusiast
       </p>
       <div class="hero-badges">
         <span class="hero-badge">🔐 CEH Certified</span>
@@ -1366,101 +1376,6 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   </div>
 </div>
 
-<!-- ══ ABOUT ══ -->
-<div class="bio-section-wrap">
-<div class="bio-section">
-  <div class="section-h2">Who I Am</div>
-  <p class="about-text">I'm a technology enthusiast who transformed curiosity into expertise — <strong>without a tech degree</strong>. My journey began with a simple question: <em>"How does this work?"</em> — leading me from disassembling gadgets as a hobbyist to managing mission-critical infrastructure for thousands of users.</p>
-  <p class="about-text">What sets me apart is my <strong>hybrid approach</strong>: I combine enterprise-level IT administration with hands-on maker skills, cybersecurity expertise, and a passion for automation. I bring the same level of precision and innovation.</p>
-</div>
-
-<!-- ══ EXPERTISE ══ -->
-<div class="bio-section">
-  <div class="section-h2">What I Do</div>
-  <div class="expertise-grid">
-    <div class="expertise-card">
-      <h4>🏢 Enterprise IT Infrastructure</h4>
-      <ul>
-        <li>Managing 475+ staff, 6,500+ students</li>
-        <li>200+ PCs, 180+ smartboards/projectors</li>
-        <li>Active Directory</li>
-        <li>NAS, CCTV, biometrics, POS systems</li>
-        <li>Microsoft 365, AWS</li>
-        <li>Campus-wide network &amp; vendor coordination</li>
-      </ul>
-    </div>
-    
-    <div class="expertise-card">
-      <h4>🏠 IoT &amp; Home Automation</h4>
-      <ul>
-        <li>ESP8266/ESP32</li>
-        <li>Multi-room smart home systems</li>
-        <li>Alexa, Google Assistant, Sinric Pro</li>
-        <li>Tasmota &amp; ESP RainMaker platforms</li>
-        <li>IR/RF remote control systems</li>
-        <li>~15% energy efficiency improvements</li>
-      </ul>
-    </div>
-    <div class="expertise-card">
-      <h4>☁️ Cloud &amp; Virtualization</h4>
-      <ul>
-        <li>Proxmox VE multi-OS hosting</li>
-        <li>Private cloud storage (Nextcloud)</li>
-        <li>Tailscale VPN &amp; Cloudflare Tunnel</li>
-        <li>Media servers (Plex, Jellyfin)</li>
-        <li>VoIP systems (Asterisk/FreePBX)</li>
-        <li>24/7 monitoring (Zabbix, Nagios)</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- ══ TECHNICAL SKILLS ══ -->
-<div class="bio-section">
-  <div class="section-h2">Technical Arsenal</div>
-  <div class="skills-group">
-    <h3>Systems &amp; Identity</h3>
-    <div class="skills-tags">
-      <span class="skill-tag">Active Directory</span><span class="skill-tag">Google Workspace</span><span class="skill-tag">Microsoft 365 / Teams</span><span class="skill-tag">ERP Administration</span><span class="skill-tag">Windows Server</span>
-    </div>
-  </div>
-  <div class="skills-group">
-    <h3>Cloud &amp; Virtualization</h3>
-    <div class="skills-tags">
-      <span class="skill-tag">AWS</span><span class="skill-tag">VMware</span><span class="skill-tag">Hyper-V</span><span class="skill-tag">Proxmox VE</span>
-    </div>
-  </div>
-  <div class="skills-group">
-    <h3>Networking</h3>
-    <div class="skills-tags">
-      <span class="skill-tag">Security</span><span class="skill-tag">Wired/Wireless LAN</span><span class="skill-tag">DNS Management</span><span class="skill-tag">Structured Cabling</span><span class="skill-tag">CCTV (DVR/NVR)</span>
-    </div>
-  </div>
-  <div class="skills-group">
-    <h3>Automation</h3>
-    <div class="skills-tags">
-      <span class="skill-tag">IoT</span><span class="skill-tag">PowerShell</span><span class="skill-tag">Python</span><span class="skill-tag">Telegram Bot API</span><span class="skill-tag">IT Workflow Automation</span>
-    </div>
-  </div>
-  <div class="skills-group">
-    <h3>Support &amp; Infrastructure</h3>
-    <div class="skills-tags">
-      <span class="skill-tag">Remote Desktop Support</span><span class="skill-tag">Hardware/Software Support</span><span class="skill-tag">Biometric Systems</span><span class="skill-tag">POS Systems</span><span class="skill-tag">Asset &amp; Inventory Management</span><span class="skill-tag">Backup &amp; Recovery</span><span class="skill-tag">Vendor Management</span>
-    </div>
-  </div>
-  <div class="skills-group">
-    <h3>Operating Systems</h3>
-    <div class="skills-tags">
-      <span class="skill-tag">Windows</span><span class="skill-tag">Linux</span><span class="skill-tag">macOS</span>
-    </div>
-  </div>
-</div>
-</div><!-- end bio-section-wrap -->
-
-
-<!-- ══════════════════════════════════════════ -->
-<!-- EXPERIENCE, EDUCATION, CERTS, LANGUAGES    -->
-<!-- ══════════════════════════════════════════ -->
 <div class="bio-section-wrap">
 
 <!-- EXPERIENCE -->
@@ -1502,6 +1417,87 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   </div>
 </div>
 
+<!-- SKILLS & STRENGTHS (merged: What I Do + Technical Arsenal + Why Work With Me) -->
+<div class="bio-section">
+  <div class="section-h2">What I Do</div>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <h4>🏢 Enterprise IT Infrastructure</h4>
+      <ul>
+        <li>Managing 400+ staff, 6,500+ students</li>
+        <li>200+ PCs, 180+ smartboards/projectors</li>
+        <li>Active Directory</li>
+        <li>NAS, CCTV, biometrics, POS systems</li>
+        <li>Microsoft 365, AWS</li>
+        <li>Campus-wide network &amp; vendor coordination</li>
+      </ul>
+    </div>
+    <div class="expertise-card">
+      <h4>🏠 IoT &amp; Home Automation</h4>
+      <ul>
+        <li>ESP8266/ESP32</li>
+        <li>Multi-room smart home systems</li>
+        <li>Alexa, Google Assistant, Sinric Pro</li>
+        <li>Tasmota &amp; ESP RainMaker platforms</li>
+        <li>IR/RF remote control systems</li>
+        <li>~15% energy efficiency improvements</li>
+      </ul>
+    </div>
+    <div class="expertise-card">
+      <h4>☁️ Cloud &amp; Virtualization</h4>
+      <ul>
+        <li>Proxmox VE multi-OS hosting</li>
+        <li>Private cloud storage (Nextcloud)</li>
+        <li>Tailscale VPN &amp; Cloudflare Tunnel</li>
+        <li>Media servers (Plex, Jellyfin)</li>
+        <li>VoIP systems (Asterisk/FreePBX)</li>
+        <li>24/7 monitoring (Zabbix, Nagios)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="skills-group">
+    <h3>Systems, Cloud &amp; OS</h3>
+    <div class="skills-tags">
+      <span class="skill-tag">Active Directory</span><span class="skill-tag">Google Workspace</span><span class="skill-tag">Microsoft 365 / Teams</span><span class="skill-tag">Windows Server</span><span class="skill-tag">ERP Administration</span><span class="skill-tag">AWS</span><span class="skill-tag">VMware</span><span class="skill-tag">Hyper-V</span><span class="skill-tag">Proxmox VE</span><span class="skill-tag">Windows</span><span class="skill-tag">Linux</span><span class="skill-tag">macOS</span>
+    </div>
+  </div>
+  <div class="skills-group">
+    <h3>Networking &amp; Security</h3>
+    <div class="skills-tags">
+      <span class="skill-tag">Security</span><span class="skill-tag">Wired/Wireless LAN</span><span class="skill-tag">DNS Management</span><span class="skill-tag">Structured Cabling</span><span class="skill-tag">CCTV (DVR/NVR)</span><span class="skill-tag">Biometric Systems</span><span class="skill-tag">POS Systems</span>
+    </div>
+  </div>
+  <div class="skills-group">
+    <h3>Automation &amp; Support</h3>
+    <div class="skills-tags">
+      <span class="skill-tag">IoT</span><span class="skill-tag">PowerShell</span><span class="skill-tag">Python</span><span class="skill-tag">Telegram Bot API</span><span class="skill-tag">IT Workflow Automation</span><span class="skill-tag">Remote Desktop Support</span><span class="skill-tag">Hardware/Software Support</span><span class="skill-tag">Asset &amp; Inventory Management</span><span class="skill-tag">Backup &amp; Recovery</span><span class="skill-tag">Vendor Management</span>
+    </div>
+  </div>
+
+  <div class="skills-group">
+    <h3>Why Work With Me</h3>
+    <div class="why-grid why-compact">
+      <div class="why-card"><h4>🔧 Hands-On Problem Solver</h4><p>I build, repair, and optimize systems from scratch — from soldering circuits to configuring enterprise firewalls.</p></div>
+      <div class="why-card"><h4>🔐 Security-First Mindset</h4><p>CEH certified, with practical penetration testing, network hardening, and vulnerability assessment.</p></div>
+      <div class="why-card"><h4>💡 Cost-Effective Innovator</h4><p>Enterprise-grade solutions on tight budgets — a complete cloud setup with zero monthly cost.</p></div>
+      <div class="why-card"><h4>📚 Continuous Learner</h4><p>CEH v13, 318 Apple ATLAS courses, and now an MBA in IT Management.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="bio-section">
+  <div class="section-h2">Certifications &amp; Training</div>
+  <div class="cert-grid">
+    <div class="cert-item"><strong>Certified Ethical Hacker (CEH v13)</strong><span>EC-Council · Feb 2025</span></div>
+    <div class="cert-item"><strong>Advanced Penetration Tester</strong><span>RedTeam Hacker Academy, Dubai · Jul 2024</span></div>
+    <div class="cert-item"><strong>Intensive Internship in Linux &amp; Cloud (RHCE, AWS, DevOps Basics)</strong><span>Scope, Kochi · Jun 2023</span></div>
+    <div class="cert-item"><strong>Google IT Support Professional Certificate (CompTIA A+)</strong><span>Google · Jul 2023</span></div>
+    <div class="cert-item"><strong>Apple ATLAS Training (318 Courses)</strong><span>Apple, via Ample Technologies · 2022–2023</span></div>
+  </div>
+</div>
+
 <!-- EDUCATION -->
 <div class="bio-section">
   <div class="section-h2">Education</div>
@@ -1522,18 +1518,6 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   </div>
 </div>
 
-<!-- CERTIFICATIONS -->
-<div class="bio-section">
-  <div class="section-h2">Certifications &amp; Training</div>
-  <div class="cert-grid">
-    <div class="cert-item"><strong>Certified Ethical Hacker (CEH v13)</strong><span>EC-Council · Feb 2025</span></div>
-    <div class="cert-item"><strong>Advanced Penetration Tester</strong><span>RedTeam Hacker Academy, Dubai · Jul 2024</span></div>
-    <div class="cert-item"><strong>Intensive Internship in Linux &amp; Cloud (RHCE, AWS, DevOps Basics)</strong><span>Scope, Kochi · Jun 2023</span></div>
-    <div class="cert-item"><strong>Google IT Support Professional Certificate (CompTIA A+)</strong><span>Google · Jul 2023</span></div>
-    <div class="cert-item"><strong>Apple ATLAS Training (318 Courses)</strong><span>Apple, via Ample Technologies · 2022–2023</span></div>
-  </div>
-</div>
-
 <!-- LANGUAGES -->
 <div class="bio-section">
   <div class="section-h2">Languages</div>
@@ -1545,18 +1529,6 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   </div>
 </div>
 
-<!-- WHY WORK WITH ME -->
-<div class="bio-section">
-  <div class="section-h2">Why Work With Me</div>
-  <div class="why-grid">
-    <div class="why-card"><h4>🔧 Hands-On Problem Solver</h4><p>I don't just manage systems — I build, repair, and optimize them from scratch. From soldering circuits to configuring enterprise firewalls.</p></div>
-    <div class="why-card"><h4>📚 Continuous Learner</h4><p>CEH v13 certified, 318 Apple ATLAS courses completed, currently pursuing an MBA in IT Management. Self-taught journey proves passion rivals any formal degree.</p></div>
-    <div class="why-card"><h4>💡 Cost-Effective Innovator</h4><p>Proven track record of delivering enterprise solutions on tight budgets. Built complete cloud infrastructure with zero monthly costs.</p></div>
-    <div class="why-card"><h4>🔐 Security-First Mindset</h4><p>CEH certified with practical penetration testing experience. Network hardening, vulnerability assessment, and threat mitigation.</p></div>
-    <div class="why-card"><h4>🎯 Full-Stack IT Skills</h4><p>From microelectronics to cloud infrastructure. Hardware assembly, network design, security auditing, automation — complete end-to-end capability.</p></div>
-    <div class="why-card"><h4>📝 Documentation &amp; Teaching</h4><p>Active creator of technical content and project documentation. Clear communicator who explains complex concepts simply.</p></div>
-  </div>
-</div>
 </div><!-- end bio-section-wrap -->
 
 <!-- ══════════════════════════════════════════ -->
