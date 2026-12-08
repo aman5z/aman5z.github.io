@@ -1200,6 +1200,72 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
 [data-theme="light"] .lang-level { font-family: 'Poppins', sans-serif; }
 
 /* ══════════════════════════════════════════
+   PROJECTS TOGGLE
+══════════════════════════════════════════ */
+.projects-toggle {
+  --glow: 0, 229, 160;
+  position: relative;
+  display: inline-block;
+  margin-top: 22px;
+  padding: 13px 32px;
+  border-radius: 40px;
+  border: 2px solid var(--btn-a-bg);
+  background: var(--btn-a-bg);
+  color: var(--btn-a-c);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(var(--glow), 0.5);
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
+}
+[data-theme="light"] .projects-toggle { --glow: 0, 62, 230; }
+[data-theme="dark"] .projects-toggle { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.5px; }
+.projects-toggle:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 28px rgba(var(--glow), 0.8); }
+
+/* Hidden until scrolled into view (JS adds .pre-pop, then swaps to .pop) */
+.projects-toggle.pre-pop { opacity: 0; transform: translateY(32px) scale(0.85); }
+.projects-toggle.pop {
+  animation: projPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+             projGlow 2s ease-in-out 0.7s infinite;
+}
+.projects-toggle.pop:not([aria-expanded="true"])::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid rgba(var(--glow), 0.6);
+  pointer-events: none;
+  animation: projRing 2s ease-out 0.7s infinite;
+}
+/* Calm, outlined style once the projects are open */
+.projects-toggle[aria-expanded="true"] {
+  animation: none;
+  background: var(--btn-b-bg);
+  color: var(--btn-b-c);
+  box-shadow: none;
+}
+.projects-toggle[aria-expanded="true"]:hover { box-shadow: 0 5px 16px rgba(0,0,0,0.2); transform: translateY(-2px); }
+
+@keyframes projPop {
+  0%   { opacity: 0; transform: translateY(32px) scale(0.85); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes projGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(var(--glow), 0.4), 0 0 24px rgba(var(--glow), 0.2); }
+  50%      { box-shadow: 0 0 22px rgba(var(--glow), 0.9), 0 0 48px rgba(var(--glow), 0.5); }
+}
+@keyframes projRing {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.2, 1.7); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-toggle, .projects-toggle.pop, .projects-toggle.pop::after { animation: none !important; transition: none; }
+  .projects-toggle.pre-pop { opacity: 1; transform: none; }
+}
+#projects-collapsible[hidden] { display: none; }
+
+/* ══════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════ */
 @media (max-width: 680px) {
@@ -1500,7 +1566,10 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   <div class="projects-label">// Detailed Projects</div>
   <div class="projects-title">Hardware &amp; Software Engineering</div>
   <p class="projects-desc">DIY IoT systems, server infrastructure, cybersecurity tools, and web apps — built from first principles using low-cost, open-source hardware and software.</p>
+  <button type="button" id="projects-toggle" class="projects-toggle" aria-expanded="false" aria-controls="projects-collapsible">Expand all projects ↓</button>
 </div>
+
+<div id="projects-collapsible" hidden>
 
 <nav class="cat-nav" aria-label="Project categories">
   <a href="#webapps" class="cat-pill webapps">Web Apps &amp; Software</a>
@@ -1559,8 +1628,6 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
     </div>
   </div>
 
-
-  </div>
   <div class="projects-grid">
     <div class="project-card">
       <div class="card-header">
@@ -2086,6 +2153,7 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   </div>
 </section>
 
+</div><!-- end #projects-collapsible -->
 
 <!-- ══ CONTACT ══ -->
 <div class="contact-section">
@@ -2181,11 +2249,42 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
     if (e.key === 'Escape') closeLightbox();
   });
 
-  // ── Smooth scroll for cat-nav ──
+  // ── Projects expand / hide ──
+  const projWrap = document.getElementById('projects-collapsible');
+  const projToggle = document.getElementById('projects-toggle');
+
+  function setProjects(open, scrollToHeader) {
+    projWrap.hidden = !open;
+    projToggle.textContent = open ? 'Hide projects ↑' : 'Expand all projects ↓';
+    projToggle.setAttribute('aria-expanded', String(open));
+    if (!open && scrollToHeader) {
+      document.querySelector('.projects-header').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  projToggle.addEventListener('click', () => setProjects(projWrap.hidden, true));
+
+  // Pop-in + glow when the button scrolls into view
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    projToggle.classList.add('pre-pop');
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          projToggle.classList.remove('pre-pop');
+          projToggle.classList.add('pop');
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.6 }).observe(projToggle);
+  }
+
+  // ── Smooth scroll (auto-expands projects if the target is inside them) ──
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
       const target = document.querySelector(a.getAttribute('href'));
-      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (!target) return;
+      e.preventDefault();
+      if (projWrap.contains(target) && projWrap.hidden) setProjects(true);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
