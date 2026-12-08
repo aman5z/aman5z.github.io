@@ -32,6 +32,10 @@ existing sheet must already have its columns in this order.
 | Timestamp | Last Visit | IP | City | Region | Country | Visit Count | Visitor ID | Page | Referrer | User Agent |
 |---|---|---|---|---|---|---|---|---|---|---|
 
+Every visit is also appended to a `Page Views` tab (created automatically)
+with one row per page view: Timestamp, IP, City, Region, Country, Visitor ID,
+Page, Referrer, User Agent.
+
 After editing the script, redeploy via **Deploy → Manage deployments →
 Edit → New version**.
 
