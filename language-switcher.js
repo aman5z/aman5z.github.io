@@ -60,10 +60,23 @@
 
   if (lang === 'en') { setCookie(''); return; }
   setCookie('/en/' + lang);
-  document.documentElement.lang = lang;
   if (lang === 'ar') document.documentElement.dir = 'rtl';
   window.initTranslate = () => new google.translate.TranslateElement(
-    { pageLanguage: 'en', includedLanguages: Object.keys(langs).join(','), autoDisplay: false }, 'gt-holder');
+    { pageLanguage: 'en', includedLanguages: Object.keys(langs).join(',') }, 'gt-holder');
+  // Select the language in Google's hidden dropdown once it has loaded
+  let tries = 0;
+  const timer = setInterval(() => {
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo && combo.options.length > 1) {
+      clearInterval(timer);
+      combo.value = lang;
+      combo.dispatchEvent(new Event('change'));
+    } else if (++tries > 40) {
+      clearInterval(timer);
+      console.warn('Language switcher: Google Translate did not load');
+    }
+  }, 250);
+
   const s = document.createElement('script');
   s.src = 'https://translate.google.com/translate_a/element.js?cb=initTranslate';
   document.body.appendChild(s);
