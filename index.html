@@ -957,6 +957,7 @@ body {
 .timeline-meta { color: var(--muted); font-size: 12px; font-family: var(--font-mono); margin-bottom: 8px; }
 [data-theme="light"] .timeline-meta { font-family: 'Poppins', sans-serif; font-size: 13px; }
 .timeline-item p { font-size: 13px; color: var(--text2); line-height: 1.65; }
+.timeline-item ul.feature-list { margin-top: 6px; }
 
 /* ══════════════════════════════════════════
    CERTIFICATIONS
@@ -1162,6 +1163,43 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
 }
 
 /* ══════════════════════════════════════════
+   LANGUAGES
+══════════════════════════════════════════ */
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.lang-item {
+  background: var(--surface2);
+  padding: 14px 16px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+}
+.lang-item strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+}
+[data-theme="light"] .lang-item strong { font-family: 'Poppins', sans-serif; font-weight: 600; color: #121158; }
+.lang-level {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--skill-tag-bg);
+  color: var(--skill-tag-color);
+  border: 1px solid var(--skill-tag-border);
+}
+[data-theme="light"] .lang-level { font-family: 'Poppins', sans-serif; }
+
+/* ══════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════ */
 @media (max-width: 680px) {
@@ -1259,8 +1297,8 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   <div class="stats-grid">
     <div class="stat-card"><span class="number">4+</span><span class="label">Years Experience</span></div>
     <div class="stat-card" data-tooltip="6,500+ Students&#10;400+ Staff Members" tabindex="0"><span class="number">6,900+</span><span class="label">Users Supported</span></div>
-    <div class="stat-card" data-tooltip="• CEH v13 (EC-Council)&#10;• Advanced Penetration Tester (RedTeam Hacker Academy)&#10;• Google IT Support Professional (CompTIA A+)&#10;• Linux &amp; Cloud Internship — RHCE, AWS, DevOps basics (Scope)&#10;• Apple ATLAS (318 Courses)&#10;• Network Administration Diploma — MCSA, RHCSA, CCNA (Jetking)" tabindex="0"><span class="number">4</span><span class="label">Certifications</span></div>
-    <div class="stat-card"><span class="number">92%</span><span class="label">Issue Resolution Rate</span></div>
+    <div class="stat-card" data-tooltip="• CEH v13 (EC-Council)&#10;• Advanced Penetration Tester (RedTeam Hacker Academy)&#10;• Intensive Internship in Linux &amp; Cloud (RHCE, AWS, DevOps basics) — Scope&#10;• Google IT Support Professional (CompTIA A+)" tabindex="0"><span class="number">4</span><span class="label">Certifications</span></div>
+    <div class="stat-card" data-tooltip="First-time resolution rate at Ample Technologies (iCare), 15+ cases/day" tabindex="0"><span class="number">92%</span><span class="label">Issue Resolution Rate</span></div>
   </div>
 </div>
 
@@ -1317,27 +1355,39 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
 <div class="bio-section">
   <div class="section-h2">Technical Arsenal</div>
   <div class="skills-group">
-    <h3>Operating Systems</h3>
+    <h3>Systems &amp; Identity</h3>
     <div class="skills-tags">
-      <span class="skill-tag">Windows Server</span><span class="skill-tag">Linux (Ubuntu · RHEL · Kali)</span><span class="skill-tag">macOS</span><span class="skill-tag">Android</span><span class="skill-tag">Android TV OS</span>
+      <span class="skill-tag">Active Directory</span><span class="skill-tag">Google Workspace</span><span class="skill-tag">Microsoft 365 / Teams</span><span class="skill-tag">ERP Administration</span><span class="skill-tag">Windows Server</span>
     </div>
   </div>
   <div class="skills-group">
     <h3>Cloud &amp; Virtualization</h3>
     <div class="skills-tags">
-      <span class="skill-tag">AWS (EC2 · S3 · VPC)</span><span class="skill-tag">Microsoft 365</span><span class="skill-tag">Proxmox VE</span><span class="skill-tag">VMware</span><span class="skill-tag">Hyper-V</span><span class="skill-tag">Docker</span><span class="skill-tag">LXC</span>
+      <span class="skill-tag">AWS</span><span class="skill-tag">VMware</span><span class="skill-tag">Hyper-V</span><span class="skill-tag">Proxmox VE</span>
     </div>
   </div>
   <div class="skills-group">
-    <h3>Networking &amp; Security</h3>
+    <h3>Networking</h3>
     <div class="skills-tags">
-      <span class="skill-tag">TCP/IP · DHCP · DNS</span><span class="skill-tag">VPN (WireGuard · Tailscale)</span><span class="skill-tag">Penetration Testing</span><span class="skill-tag">Wi-Fi Optimization</span><span class="skill-tag">Zabbix · Nagios · Ntopng</span><span class="skill-tag">Sophos XGS</span>
+      <span class="skill-tag">Security</span><span class="skill-tag">Wired/Wireless LAN</span><span class="skill-tag">DNS Management</span><span class="skill-tag">Structured Cabling</span><span class="skill-tag">CCTV (DVR/NVR)</span>
     </div>
   </div>
   <div class="skills-group">
-    <h3>IoT &amp; Automation</h3>
+    <h3>Automation</h3>
     <div class="skills-tags">
-      <span class="skill-tag">ESP8266 · ESP32</span><span class="skill-tag">Arduino · NodeMCU</span><span class="skill-tag">Tasmota</span><span class="skill-tag">ESP RainMaker</span><span class="skill-tag">Sinric Pro</span><span class="skill-tag">Home Assistant</span><span class="skill-tag">Relay Modules · SSR</span>
+      <span class="skill-tag">IoT</span><span class="skill-tag">PowerShell</span><span class="skill-tag">Python</span><span class="skill-tag">Telegram Bot API</span><span class="skill-tag">IT Workflow Automation</span>
+    </div>
+  </div>
+  <div class="skills-group">
+    <h3>Support &amp; Infrastructure</h3>
+    <div class="skills-tags">
+      <span class="skill-tag">Remote Desktop Support</span><span class="skill-tag">Hardware/Software Support</span><span class="skill-tag">Biometric Systems</span><span class="skill-tag">POS Systems</span><span class="skill-tag">Asset &amp; Inventory Management</span><span class="skill-tag">Backup &amp; Recovery</span><span class="skill-tag">Vendor Management</span>
+    </div>
+  </div>
+  <div class="skills-group">
+    <h3>Operating Systems</h3>
+    <div class="skills-tags">
+      <span class="skill-tag">Windows</span><span class="skill-tag">Linux</span><span class="skill-tag">macOS</span>
     </div>
   </div>
 </div>
@@ -1345,7 +1395,7 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
 
 
 <!-- ══════════════════════════════════════════ -->
-<!-- EXPERIENCE, CERTS, EDUCATION               -->
+<!-- EXPERIENCE, EDUCATION, CERTS, LANGUAGES    -->
 <!-- ══════════════════════════════════════════ -->
 <div class="bio-section-wrap">
 
@@ -1354,19 +1404,56 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   <div class="section-h2">Professional Journey</div>
   <div class="timeline-wrap">
     <div class="timeline-item">
-      <h4>IT Administrator</h4>
+      <h4>IT Administrator (Systems &amp; Infrastructure)</h4>
       <div class="timeline-meta">Gulf Asian English School, Sharjah, UAE · Nov 2024 – Present</div>
-      <p>Managing enterprise IT infrastructure for 6,900+ users (400+ staff, 6,500+ students). Overseeing HP ProLiant DL360 Gen10 servers, Sophos XGS 4500 firewall, QNAP NAS, Microsoft 365, AWS cloud services, and campus-wide network infrastructure. Supporting 200+ PCs, 180+ smartboards/projectors, CCTV, biometrics, and POS systems.</p>
+      <ul class="feature-list">
+        <li>Own end-to-end user lifecycle management across the school's custom ERP for 400+ staff and 6,500+ students — provisioning/deprovisioning, employee code mapping, role-based access, department and class assignments, timetable mapping, and password resets, with automatic sync to Microsoft Teams.</li>
+        <li>Administer the student portal and support Active Directory and Google Workspace administration, including account resets and group management.</li>
+        <li>Manage biometric attendance infrastructure, including staff onboarding and device synchronization, supported by a custom-built Telegram bot for real-time monitoring and management.</li>
+        <li>Oversee campus-wide infrastructure and asset inventory: 200+ PCs, 180+ smartboards/projectors, CCTV (DVR/NVR), POS and thermal printers, and wired/wireless networks — maintaining detailed asset records and coordinating with 10+ vendors.</li>
+        <li>Built and deployed PowerShell, Python, and Telegram-based automation tools — including a 100+ PC inventory system, a bulk circular distribution platform, and integrated attendance reporting — cutting routine admin time by ~8 hours/week.</li>
+        <li>Resolve 30+ support tickets weekly across hardware, software, and OS installation/upgrades, maintaining under 24-hour turnaround on critical classroom issues.</li>
+        <li>Manage server and NAS operations (backup and recovery), alongside physical maintenance of the PBX telephony system.</li>
+      </ul>
     </div>
     <div class="timeline-item">
       <h4>Freelance IT Consultant (Part-Time)</h4>
       <div class="timeline-meta">Self-Employed · 2021 – 2024</div>
-      <p>PC assembly, network design, IoT automation projects. Deployed wired and wireless networks for 160+ users, developed smart home systems, and provided remote/onsite troubleshooting averaging under 4-hour response time.</p>
+      <ul class="feature-list">
+        <li>Deployed wired and wireless networks for 160+ users with centralized uptime monitoring.</li>
+        <li>Delivered 20+ end-to-end office IT setups covering PCs, printers, Wi-Fi, CCTV, and structured cabling.</li>
+        <li>Provided remote and onsite support across operating systems, networking equipment, hardware, and printers, averaging under 4-hour response time.</li>
+        <li>Implemented ESP-based smart automation with app &amp; voice integration, improving energy efficiency by approximately 15%.</li>
+      </ul>
     </div>
     <div class="timeline-item">
       <h4>Technical Support Specialist — Apple Certified</h4>
       <div class="timeline-meta">Ample Technologies (iCare), Kochi · Feb 2022 – Sep 2023</div>
-      <p>Diagnosed and repaired iOS/macOS hardware and software faults, consistently achieving a first-time resolution rate above 92% across an average of 15+ service cases per day. Completed 318 Apple ATLAS training courses and assessments, ranking among the top performers in the service center.</p>
+      <ul class="feature-list">
+        <li>Completed 318 Apple ATLAS training courses and assessments covering official service and repair standards, ranking among the top performers in the service center.</li>
+        <li>Diagnosed and repaired iOS/macOS hardware and software faults, consistently achieving a first-time resolution rate above 92% across an average of 15+ service cases per day.</li>
+        <li>Performed OS recovery, data migration, and component-level diagnostics on Apple devices, reducing average device turnaround time to under 24 hours.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="bio-section">
+  <div class="section-h2">Education</div>
+  <div class="timeline-wrap">
+    <div class="timeline-item">
+      <h4>MBA — Information Technology Management</h4>
+      <div class="timeline-meta">Amity University · Jan 2026 – Present</div>
+    </div>
+    <div class="timeline-item">
+      <h4>Bachelor of Arts in Sociology</h4>
+      <div class="timeline-meta">SVSU (Distance) · Aug 2022 – Oct 2025</div>
+    </div>
+    <div class="timeline-item">
+      <h4>Diploma in Network and System Administration</h4>
+      <div class="timeline-meta">Jetking · Oct 2020 – Feb 2022</div>
+      <p>MCSA · RHCSA · CCNA · CompTIA A+ · N+</p>
     </div>
   </div>
 </div>
@@ -1377,10 +1464,19 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   <div class="cert-grid">
     <div class="cert-item"><strong>Certified Ethical Hacker (CEH v13)</strong><span>EC-Council · Feb 2025</span></div>
     <div class="cert-item"><strong>Advanced Penetration Tester</strong><span>RedTeam Hacker Academy, Dubai · Jul 2024</span></div>
-    <div class="cert-item"><strong>Linux &amp; Cloud Internship (RHCE, AWS, DevOps Basics)</strong><span>Scope, Kochi · Jun 2023</span></div>
-    <div class="cert-item"><strong>Google IT Support Professional (CompTIA A+)</strong><span>Google · Jul 2023</span></div>
-    <div class="cert-item"><strong>Network &amp; System Administration Diploma</strong><span>Jetking (MCSA · RHCSA · CCNA · A+ · N+) · 2020–2022</span></div>
-    <div class="cert-item"><strong>Apple ATLAS Training (318 Courses)</strong><span>Apple, via Ample Technologies · 2022–2023</span></div>
+    <div class="cert-item"><strong>Intensive Internship in Linux &amp; Cloud (RHCE, AWS, DevOps Basics)</strong><span>Scope, Kochi · Jun 2023</span></div>
+    <div class="cert-item"><strong>Google IT Support Professional Certificate (CompTIA A+)</strong><span>Google · Jul 2023</span></div>
+  </div>
+</div>
+
+<!-- LANGUAGES -->
+<div class="bio-section">
+  <div class="section-h2">Languages</div>
+  <div class="lang-grid">
+    <div class="lang-item"><strong>English</strong><span class="lang-level">Fluent</span></div>
+    <div class="lang-item"><strong>Hindi</strong><span class="lang-level">Fluent</span></div>
+    <div class="lang-item"><strong>Malayalam</strong><span class="lang-level">Native</span></div>
+    <div class="lang-item"><strong>Arabic</strong><span class="lang-level">Basic</span></div>
   </div>
 </div>
 
@@ -1389,7 +1485,7 @@ footer span { font-family: var(--font-mono); font-size: 11px; color: var(--muted
   <div class="section-h2">Why Work With Me</div>
   <div class="why-grid">
     <div class="why-card"><h4>🔧 Hands-On Problem Solver</h4><p>I don't just manage systems — I build, repair, and optimize them from scratch. From soldering circuits to configuring enterprise firewalls.</p></div>
-    <div class="why-card"><h4>📚 Continuous Learner</h4><p>CEH v13 certified, 318 Apple ATLAS courses completed, constantly exploring new technologies. Self-taught journey proves passion rivals any formal degree.</p></div>
+    <div class="why-card"><h4>📚 Continuous Learner</h4><p>CEH v13 certified, 318 Apple ATLAS courses completed, currently pursuing an MBA in IT Management. Self-taught journey proves passion rivals any formal degree.</p></div>
     <div class="why-card"><h4>💡 Cost-Effective Innovator</h4><p>Proven track record of delivering enterprise solutions on tight budgets. Built complete cloud infrastructure with zero monthly costs.</p></div>
     <div class="why-card"><h4>🔐 Security-First Mindset</h4><p>CEH certified with practical penetration testing experience. Network hardening, vulnerability assessment, and threat mitigation.</p></div>
     <div class="why-card"><h4>🎯 Full-Stack IT Skills</h4><p>From microelectronics to cloud infrastructure. Hardware assembly, network design, security auditing, automation — complete end-to-end capability.</p></div>
