@@ -8,6 +8,9 @@
  * Columns: Timestamp | Last Visit | IP | City | Region | Country |
  *          Visit Count | Visitor ID | Page | Referrer | User Agent
  *
+ * Every visit is also appended to a "Page Views" tab (one row per page view),
+ * so the full history of pages each visitor opened is kept.
+ *
  * Setup: see README.md in this folder for full step-by-step instructions.
  */
 
@@ -16,6 +19,11 @@ var SHEET_NAME = 'Portfolio Visitors';
 var HEADERS = [
   'Timestamp', 'Last Visit', 'IP', 'City', 'Region', 'Country',
   'Visit Count', 'Visitor ID', 'Page', 'Referrer', 'User Agent'
+];
+var LOG_SHEET_NAME = 'Page Views';
+var LOG_HEADERS = [
+  'Timestamp', 'IP', 'City', 'Region', 'Country', 'Visitor ID', 'Page',
+  'Referrer', 'User Agent'
 ];
 var COL = { FIRST: 1, LAST: 2, IP: 3, COUNT: 7, ID: 8, PAGE: 9, UA: 11 };
 
@@ -45,6 +53,10 @@ function doGet(e) {
         now, now, p.ip, p.city, p.region, p.country, 1, id, p.page, p.referrer, p.userAgent
       ].map(safeCell_));
     }
+
+    getLogSheet_().appendRow([
+      now, p.ip, p.city, p.region, p.country, id, p.page, p.referrer, p.userAgent
+    ].map(safeCell_));
   } finally {
     lock.releaseLock();
   }
@@ -74,6 +86,17 @@ function getSheet_() {
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getLogSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(LOG_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(LOG_SHEET_NAME);
+    sheet.appendRow(LOG_HEADERS);
     sheet.setFrozenRows(1);
   }
   return sheet;
